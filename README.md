@@ -1,54 +1,46 @@
-# Repo4 – Minimal MCP Server in C++
-
-A minimal Model Context Protocol (MCP) server implemented in modern C++.
-
-This project demonstrates how AI-native infrastructure components can be built
-using clean architecture, protocol-driven design, and extensible capability systems.
+# MCP Server
 
 ## Overview
+This project implements a lightweight JSON-RPC-based MCP server with a capability system. Capabilities are tools that can be dynamically registered and invoked via JSON-RPC requests.
 
-This MCP server communicates via STDIN / STDOUT and processes JSON-RPC-like requests.
+## Features
+- JSON-RPC 2.0 compliant server
+- Capability-based architecture
+- Built-in capabilities: `EchoCapability`, `ReverseCapability`, `AddCapability`
+- Protocol handler for server lifecycle (`initialize` request)
+- Capability registry for dispatching tool calls
 
-The server:
-
-- Reads structured requests from standard input
-- Dispatches requests to registered capabilities
-- Returns normalized JSON responses
-
-## Architecture
-
-Core concepts:
-
-- **Protocol Layer** – Request / Response modeling
-- **Capability System** – Extensible execution units
-- **Registry Pattern** – Method dispatching
-- **STDIO Transport** – AI-agent friendly communication
-
-## Example Request
-
-```json
-{"id":1,"method":"echo","params":"hello world"}
-{"id":1,"success":true,"result":"hello world"}
+## Project Structure
+```
+capabilities/      # Individual capabilities (Echo, Reverse, Add)
+core/              # Core components (Capability base class, CapabilityRegistry)
+protocol/          # Protocol layer (JSON-RPC parser, MCP Request/Response, ProtocolHandler)
+tests/             # Unit tests using CppUTest
+main.cpp           # Application entry point
 ```
 
-## Why This Matters
+## Build & Run
+```bash
+mkdir build && cd build
+cmake ..
+make
+./McpServerCpp  # Starts the server, reads JSON-RPC messages from stdin
+```
 
-Modern AI systems rely on external capability providers rather than monolithic logic.
+## Unit Tests
+Unit tests are implemented with CppUTest.
+```bash
+make test  # or run the compiled test executable
+```
 
-MCP servers act as:
+## Adding New Capabilities
+1. Create a new class inheriting from `thecpuffin::Capability`.
+2. Implement the required virtual methods:
+   - `Name()`
+   - `Description()`
+   - `Handle(const McpRequest& request)`
+   - `InputSchema()`
+3. Register the capability in `CapabilityRegistry` in `main.cpp`.
 
-Context providers
-
-Tool execution gateways
-
-System integration layers
-
-This repo focuses purely on infrastructure design, not machine learning.
-
-## Build
-
-Requires:
-
-C++17+
-
-CMake
+## License
+Copyright (c) 2026 Carlos Estevao
