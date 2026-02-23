@@ -27,7 +27,7 @@ Thumbs.db
 
 # Dependency directories
 /dependencies/
-external/
+# external/
 
 # Test output
 /tests/*.out
