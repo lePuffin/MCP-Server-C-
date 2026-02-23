@@ -1,0 +1,37 @@
+# Build files
+/build/
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.dll
+*.exe
+
+# CMake files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE-specific files
+.idea/
+*.code-workspace
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Dependency directories
+/dependencies/
+external/
+
+# Test output
+/tests/*.out
+/tests/*.test
+
+# Generated files
+*.generated.*
